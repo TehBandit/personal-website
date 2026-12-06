@@ -51,6 +51,15 @@ If you are developing a production application, we recommend using TypeScript wi
 
 - [iOS Screen Time API debugging guide](https://www.marcustaylor.org/blog/ios-screen-time-timed-access) covers the shields, timers, authorization, and persistence fixes in Due or Die.
 - Blog posts continue to use the existing JSX metadata/component format and shared page layout. Optional `seoTitle`, `author`, `modified`, and `socialImage` fields supply search and sharing metadata.
-- The normal deployment build runs `postbuild` to pre-render `/blog` and each public post using the same React application. The browser hydrates those pages; other routes retain their current client rendering. No runtime server or new dependency is required.
+- The normal deployment build runs `postbuild` to pre-render `/blog`, each public post, and the `/DueOrDie` product homepage using the same React application. The browser hydrates those pages; other routes retain their current client rendering. Vercel serves the generated HTML for these routes. No runtime server or new dependency is required.
 - Canonical URLs, Open Graph/Twitter tags, and JSON-LD share one metadata helper. Related-post links provide internal discovery. `sitemap.xml` is generated from the current public post list, and `robots.txt` advertises it while excluding API, OAuth, and guest-voting routes.
 - Run `npm run test:seo` for metadata escaping, dates, canonical URLs, sitemap coverage, production-component static rendering, internal links, and social image checks. The publishing CI runs these checks before its normal production build.
+
+## Due or Die homepage
+
+- `/DueOrDie` is the canonical product homepage. The portfolio project and Screen Time article link here; the iOS download buttons retain the existing App Store URL.
+- Product links, FAQs, and structured data are in `src/pages/dueOrDieContent.js`. Android is visibly marked coming soon and temporarily links to `https://google.com` as requested. Replace `ANDROID_DOWNLOAD_URL` at launch, update its labels and FAQ, and only then add Android availability to the application schema.
+- `public/due-or-die/` contains the original app icon and App Store screenshots sourced from `D:/aggro-to-do`. The bundled DM Sans and Space Grotesk fonts include their font licenses.
+- On Windows, `powershell -NoProfile -File scripts/render-due-or-die-social.ps1` regenerates the 1200 × 630 social card from the local artwork and fonts.
+- `PageSeo` shares canonical, social, and JSON-LD rendering with the blog. Application and FAQ schema reflect visible content. Ratings are deliberately omitted; this markup does not guarantee a Google app or FAQ rich result.
+- The existing wildcard robots rule permits search crawlers, including OAI-SearchBot and Claude-SearchBot, while preserving exclusions for API, OAuth, and guest-voting routes. Check hosting firewall settings separately before launch.

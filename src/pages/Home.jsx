@@ -213,7 +213,7 @@ function IconLinks() {
 const projects = [
   { title: "grocery battle", desc: "Eliminate wasted leftovers with a bracket-style meal planner and grocery list generator.", href: "/grocerybattle", icon: "swords" },
   { title: "knibl", desc: "AI-enabled connected file editing, storage and sync.", href: "https://www.knibl.net/", img: "/knibble%20logo%20mini.png", external: true },
-  { title: "Due or Die", desc: "A meaner task planner where deadlines have consequences.", href: "https://apps.apple.com/us/app/due-or-die-to-do-app-blocker/id6792173694", img: "/colonthree1024.png", external: true },
+  { title: "Due or Die", desc: "A meaner task planner where deadlines have consequences.", href: "/DueOrDie", img: "/due-or-die/icon.png" },
 ];
 
 function Home() {

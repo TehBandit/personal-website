@@ -4,8 +4,11 @@ import { StaticRouter } from "react-router-dom";
 import App from "../App.jsx";
 import { posts } from "../blogposts/index.js";
 import { blogMetadata, blogPath } from "./blog-seo.js";
+import { DUE_OR_DIE_PATH, dueOrDieMetadata } from "../pages/dueOrDieContent.js";
 
 export { posts };
+
+export const landingPages = [{ path: DUE_OR_DIE_PATH, metadata: dueOrDieMetadata }];
 
 export function blogPages() {
   return [

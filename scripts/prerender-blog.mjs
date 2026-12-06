@@ -21,8 +21,8 @@ export async function prerenderBlog({ outputDirectory = path.join(repository, "d
     appType: "custom", logLevel: "error",
   });
   try {
-    const { blogPages, renderBlogPage, posts } = await server.ssrLoadModule("/src/seo/blog-prerender.jsx");
-    const pages = blogPages();
+    const { blogPages, landingPages, renderBlogPage, posts } = await server.ssrLoadModule("/src/seo/blog-prerender.jsx");
+    const pages = [...blogPages(), ...landingPages];
     for (const page of pages) {
       const html = template.replace(/<title>[\s\S]*?<\/title>/, () => renderHead(page.metadata))
         .replace('<div id="root"></div>', () => `<div id="root" data-prerendered="true">${renderBlogPage(page.path)}</div>`);
@@ -39,5 +39,5 @@ export async function prerenderBlog({ outputDirectory = path.join(repository, "d
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const paths = await prerenderBlog();
-  console.log(`Pre-rendered ${paths.length} blog pages and generated sitemap.xml.`);
+  console.log(`Pre-rendered ${paths.length} pages and generated sitemap.xml.`);
 }
