@@ -11,6 +11,7 @@ import BookclubLanding from "./pages/BookclubLanding.jsx";
 import BookclubSupport from "./pages/BookclubSupport.jsx";
 import BookclubPrivacy from "./pages/BookclubPrivacy.jsx";
 import GuestBookVote from "./pages/GuestBookVote.jsx";
+import DueOrDie from "./pages/DueOrDie.jsx";
 
 // The analytics script can remain loaded after navigation. Keep guest vote URLs
 // out of analytics even when a visitor first opens a public page.
@@ -31,6 +32,7 @@ function App() {
           <Route path="/blog/:slug" element={<BlogPage />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/grocerybattle" element={<GroceryBattle />} />
+          <Route path="/DueOrDie" element={<DueOrDie />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/bookclub" element={<BookclubLanding />} />
           <Route path="/bookclub/support" element={<BookclubSupport />} />

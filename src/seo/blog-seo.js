@@ -96,7 +96,9 @@ export function headElements(metadata) {
     meta("og:title", metadata.title, true),
     meta("og:description", metadata.description, true),
     meta("og:url", metadata.url, true),
-    meta("og:site_name", AUTHOR_NAME, true),
+    meta("og:site_name", metadata.siteName ?? AUTHOR_NAME, true),
+    ...(metadata.themeColor ? [meta("theme-color", metadata.themeColor)] : []),
+    ...(metadata.appStoreId ? [meta("apple-itunes-app", `app-id=${metadata.appStoreId}`)] : []),
     meta("twitter:card", metadata.image ? "summary_large_image" : "summary"),
     meta("twitter:title", metadata.title),
     meta("twitter:description", metadata.description),
@@ -134,7 +136,7 @@ export function renderHead(metadata) {
 }
 
 export function sitemap(posts) {
-  const paths = ["/", "/blog", "/resume", "/contact", "/grocerybattle", "/bookclub", "/bookclub/support", "/bookclub/privacy"];
+  const paths = ["/", "/blog", "/resume", "/contact", "/grocerybattle", "/DueOrDie", "/bookclub", "/bookclub/support", "/bookclub/privacy"];
   const entries = [
     ...paths.map((path) => ({ path })),
     ...posts.map(({ meta }) => ({ path: blogPath(meta.slug), modified: isoDate(meta.modified ?? meta.date) })),

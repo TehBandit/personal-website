@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { blogMetadata, blogPath, isoDate, jsonLD, renderHead, sitemap } from "../src/seo/blog-seo.js";
 import { prerenderBlog } from "./prerender-blog.mjs";
+import { ANDROID_DOWNLOAD_URL, IOS_DOWNLOAD_URL, dueOrDieFaqs, dueOrDieMetadata } from "../src/pages/dueOrDieContent.js";
 
 const post = {
   meta: {
@@ -83,17 +84,51 @@ test("production components export crawlable blog HTML and internal links withou
     assert.match(article, /<main\b/);
     const schema = article.match(/<script[^>]*type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.equal(JSON.parse(schema[1])["@graph"][0]["@type"], "BlogPosting");
+    const landing = await readFile(path.join(directory, "DueOrDie/index.html"), "utf8");
+    assert(paths.includes("/DueOrDie"));
+    assert.match(landing, /data-prerendered="true"/);
+    assert.match(landing, /Miss a deadline/);
+    assert.match(landing, /Automatic punishment is optional/);
+    assert.match(landing, /Android.*Coming soon/);
+    assert.equal((landing.match(/<h1\b/g) ?? []).length, 1);
+    assert.equal((landing.match(/rel="canonical"/g) ?? []).length, 1);
+    assert.match(landing, /rel="canonical" href="https:\/\/www\.marcustaylor\.org\/DueOrDie"/);
+    assert.match(landing, /property="og:site_name" content="Due or Die"/);
+    assert.match(landing, /name="apple-itunes-app" content="app-id=6792173694"/);
+    assert(landing.includes(`href="${IOS_DOWNLOAD_URL}"`));
+    assert(landing.includes(`href="${ANDROID_DOWNLOAD_URL}"`));
+    const landingSchema = JSON.parse(landing.match(/<script[^>]*type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const app = landingSchema["@graph"].find((entity) => entity["@type"] === "MobileApplication");
+    assert.equal(app.operatingSystem, "iOS");
+    assert.equal(app.downloadUrl, IOS_DOWNLOAD_URL);
+    assert(!JSON.stringify(app).includes(ANDROID_DOWNLOAD_URL));
+    const faq = landingSchema["@graph"].find((entity) => entity["@type"] === "FAQPage");
+    assert.equal(faq.mainEntity.length, dueOrDieFaqs.length);
+    for (const { question, answer } of dueOrDieFaqs) {
+      assert(landing.includes(question));
+      assert(landing.includes(answer.replaceAll("'", "&#x27;")));
+    }
+    const deployment = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+    assert.equal(deployment.rewrites.find(({ source }) => source === "/DueOrDie").destination, "/DueOrDie/index.html");
     const index = await readFile(path.join(directory, "blog/index.html"), "utf8");
     assert.match(index, /href="\/blog\/ios-screen-time-timed-access"/);
     const related = await readFile(path.join(directory, "blog/grocery-battle/index.html"), "utf8");
     assert.match(related, /href="\/blog\/ios-screen-time-timed-access"/);
     const xml = await readFile(path.join(directory, "sitemap.xml"), "utf8");
     assert.match(xml, /ios-screen-time-timed-access/);
+    assert.match(xml, /<loc>https:\/\/www\.marcustaylor\.org\/DueOrDie<\/loc>/);
     assert.equal((xml.match(/<loc>/g) ?? []).length, paths.length + 7);
   } finally {
     assert(directory.startsWith(path.join(tmpdir(), "blog-seo-test-")));
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test("Due or Die social artwork matches the metadata dimensions", async () => {
+  const image = await readFile(new URL("../public/due-or-die/social-preview.png", import.meta.url));
+  assert.equal(image.subarray(1, 4).toString(), "PNG");
+  assert.equal(image.readUInt32BE(16), dueOrDieMetadata.imageWidth);
+  assert.equal(image.readUInt32BE(20), dueOrDieMetadata.imageHeight);
 });
 
 test("social preview asset matches its published dimensions", async () => {

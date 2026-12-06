@@ -24,7 +24,7 @@ export default function ScreenTimePost() {
   return (
     <article className="screen-time-post" aria-label="Debugging timed app access on iOS">
       <p className="stp-lead">
-        For <a href="https://apps.apple.com/us/app/due-or-die-to-do-app-blocker/id6792173694">Due or Die</a>,
+        For <a href="/DueOrDie">Due or Die</a>,
         my task and accountability app, we wanted to connect Apple's Screen Time
         permission sheet, its app-selection screen, and a custom shield that asks “How much time do
         you need?” The user would approve access, choose distracting apps, and get an interruption
