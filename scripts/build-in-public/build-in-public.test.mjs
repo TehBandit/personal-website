@@ -177,40 +177,89 @@ test("only newly added raster files become project image candidates", () => {
   );
 });
 
-test("selected project media is copied to a bounded public path", async () => {
+for (const { sourceExtension, extension, bytes } of [
+  { sourceExtension: "png", extension: "png", bytes: [137, 80, 78, 71, 13, 10, 26, 10] },
+  { sourceExtension: "jpg", extension: "jpg", bytes: [0xff, 0xd8, 0xff, 0xe0] },
+  { sourceExtension: "gif", extension: "gif", bytes: Buffer.from("GIF89a") },
+  { sourceExtension: "webp", extension: "webp", bytes: Buffer.from("RIFF0000WEBP") },
+  { sourceExtension: "avif", extension: "avif", bytes: Buffer.from("0000ftypavif") },
+  // Image uploads can retain a filename from before they were converted.
+  { sourceExtension: "png", extension: "jpg", bytes: [0xff, 0xd8, 0xff, 0xe0] },
+  { sourceExtension: "jpg", extension: "png", bytes: [137, 80, 78, 71, 13, 10, 26, 10] },
+]) {
+  test(`selected ${extension} media named .${sourceExtension} is copied with its detected extension`, async () => {
+    const originalFetch = globalThis.fetch;
+    const temporaryDirectory = await fs.mkdtemp(path.join(os.tmpdir(), "build-in-public-media-"));
+    const image = Buffer.from(bytes);
+    globalThis.fetch = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        encoding: "base64",
+        size: image.length,
+        content: image.toString("base64"),
+      }),
+    });
+
+    try {
+      const prepared = await prepareProjectMedia({
+        token: "test-token",
+        projects: [{ name: "Example Project", url: null, additions: 2, deletions: 1 }],
+        candidates: [{
+          project: "Example Project",
+          repositoryFullName: "TehBandit/example",
+          blobSha: "image-blob",
+          extension: sourceExtension,
+        }],
+        date: "2026-07-26",
+        targetDirectory: temporaryDirectory,
+        maximumImageBytes: 100,
+        chooseIndex: () => 0,
+      });
+      assert.equal(
+        prepared.projects[0].image,
+        `/build-in-public/2026-07-26/example-project-1.${extension}`
+      );
+      assert.deepEqual(await fs.readFile(prepared.writtenPaths[0]), image);
+    } finally {
+      globalThis.fetch = originalFetch;
+      await fs.rm(temporaryDirectory, { recursive: true, force: true });
+    }
+  });
+}
+
+test("project media rejects unsupported data, invalid encoding, and size violations before writing", async () => {
   const originalFetch = globalThis.fetch;
   const temporaryDirectory = await fs.mkdtemp(path.join(os.tmpdir(), "build-in-public-media-"));
   const png = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  globalThis.fetch = async () => ({
-    ok: true,
-    status: 200,
-    json: async () => ({
-      encoding: "base64",
-      size: png.length,
-      content: png.toString("base64"),
-    }),
-  });
+  const validBlob = { encoding: "base64", size: png.length, content: png.toString("base64") };
+  const nonRaster = Buffer.from("<svg xmlns='http://www.w3.org/2000/svg'></svg>");
 
   try {
-    const prepared = await prepareProjectMedia({
-      token: "test-token",
-      projects: [{ name: "Example Project", url: null, additions: 2, deletions: 1 }],
-      candidates: [{
-        project: "Example Project",
-        repositoryFullName: "TehBandit/example",
-        blobSha: "image-blob",
-        extension: "png",
-      }],
-      date: "2026-07-26",
-      targetDirectory: temporaryDirectory,
-      maximumImageBytes: 100,
-      chooseIndex: () => 0,
-    });
-    assert.equal(
-      prepared.projects[0].image,
-      "/build-in-public/2026-07-26/example-project-1.png"
-    );
-    assert.deepEqual(await fs.readFile(prepared.writtenPaths[0]), png);
+    for (const { blob, message } of [
+      { blob: { ...validBlob, content: nonRaster.toString("base64"), size: nonRaster.length }, message: /supported raster format/ },
+      { blob: { ...validBlob, size: png.length + 1 }, message: /declared size/ },
+      { blob: { ...validBlob, size: 101 }, message: /size limit/ },
+      { blob: { ...validBlob, size: 0 }, message: /size limit/ },
+      { blob: { ...validBlob, encoding: "utf-8" }, message: /unsupported image encoding/ },
+    ]) {
+      globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => blob });
+      await assert.rejects(prepareProjectMedia({
+        token: "test-token",
+        projects: [{ name: "Example Project", url: null, additions: 2, deletions: 1 }],
+        candidates: [{
+          project: "Example Project",
+          repositoryFullName: "TehBandit/example",
+          blobSha: "image-blob",
+          extension: "png",
+        }],
+        date: "2026-07-26",
+        targetDirectory: temporaryDirectory,
+        maximumImageBytes: 100,
+        chooseIndex: () => 0,
+      }), message);
+      assert.deepEqual(await fs.readdir(temporaryDirectory), []);
+    }
   } finally {
     globalThis.fetch = originalFetch;
     await fs.rm(temporaryDirectory, { recursive: true, force: true });

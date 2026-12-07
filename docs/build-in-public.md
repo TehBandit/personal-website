@@ -114,8 +114,11 @@ heading, and validation prevents the model from inventing or changing links.
 If a qualifying commit added one or more PNG, JPEG, GIF, WebP, or AVIF images,
 the collector randomly chooses one image per project, verifies its raster
 signature and size, and copies it into the site's public devlog assets. The
-renderer places it beside the project copy on normal screens and stacks it only
-on narrow mobile screens. Intrinsic sizing, `max-width: 100%`, a bounded maximum
+output extension follows the detected raster format, so a JPEG uploaded with a
+PNG filename is published as a JPEG. Unsupported data and size mismatches still
+fail validation. The renderer places it beside the project copy on normal
+screens and stacks it only on narrow mobile screens. Intrinsic sizing,
+`max-width: 100%`, a bounded maximum
 height, and `object-contain` ensure the image scales down within the existing
 section instead of expanding its width. Preview artifacts include the selected
 media, and publishing commits both the JSON post and its generated media
