@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 4,
+  "meta": {
+    "title": "Devlog: November 29, 2026 - December 6, 2026",
+    "description": "this week, i launched a dedicated due or die homepage and expanded a private game's buildcrafting, combat options, balance tools, and battle feedback.",
+    "slug": "building-in-public-2026-12-06",
+    "tag": "Development",
+    "date": "2026-12-06",
+    "periodStart": "2026-11-29T12:00:00-05:00",
+    "periodEnd": "2026-12-06T12:00:00-05:00",
+    "headerPhotos": []
+  },
+  "projects": [
+    {
+      "name": "Personal Website",
+      "url": "https://www.marcustaylor.org/",
+      "image": "/build-in-public/2026-12-06/personal-website-1.jpg",
+      "changes": {
+        "additions": 808,
+        "deletions": 35
+      },
+      "bullets": [
+        {
+          "text": "shipped a dedicated due or die homepage with product messaging, app store downloads, an android coming-soon state, and original visual assets.",
+          "evidenceIds": [
+            "e8"
+          ]
+        },
+        {
+          "text": "added search, sharing, structured-data, sitemap, and pre-rendering support for the new product page.",
+          "evidenceIds": [
+            "e8"
+          ]
+        },
+        {
+          "text": "updated the portfolio and related article links to direct visitors to the new homepage.",
+          "evidenceIds": [
+            "e8"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i gave due or die a proper home instead of sending people straight to a download page. it should now do a much better job of explaining why a to-do app might need consequences.",
+        "evidenceIds": [
+          "e8"
+        ]
+      }
+    },
+    {
+      "name": "Private Project 4",
+      "url": null,
+      "image": null,
+      "changes": {
+        "additions": 19784,
+        "deletions": 2640
+      },
+      "bullets": [
+        {
+          "text": "released review tools for spatial build rules, alongside expanded automated coverage for those rules.",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        {
+          "text": "released an admin view and editing workflow for balance data, including tools for applying assets.",
+          "evidenceIds": [
+            "e4",
+            "e6"
+          ]
+        },
+        {
+          "text": "expanded buildcrafting with new item classes, weapon-type synergies, movement modifiers, knockback, slows, shatter effects, and additional relic effects.",
+          "evidenceIds": [
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "text": "added fighting stances, refined movement and strike recovery, and made unresolved battles at the time limit count as defeats while preserving simultaneous knockouts as draw victories.",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "text": "improved battle review and presentation with more responsive weapon motion and updated combat feedback.",
+          "evidenceIds": [
+            "e3",
+            "e7"
+          ]
+        },
+        {
+          "text": "reworked the daily progression choices with new crossroads events, broader relic availability, and adjusted encounter flow.",
+          "evidenceIds": [
+            "e6"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "this was a big systems week. i spent a lot of time making the build choices, combat behavior, and balance workflow feel more intentional, while also giving battles a little more physical personality.",
+        "evidenceIds": [
+          "e3",
+          "e4",
+          "e5",
+          "e6",
+          "e7"
+        ]
+      }
+    }
+  ]
+}
