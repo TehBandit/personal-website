@@ -26,18 +26,14 @@ function safeProjectSlug(value) {
   return slug || "project";
 }
 
-function hasImageSignature(buffer, extension) {
-  if (extension === "png") {
-    return buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
-  }
-  if (extension === "jpg") return buffer[0] === 0xff && buffer[1] === 0xd8;
-  if (extension === "gif") return ["GIF87a", "GIF89a"].includes(buffer.subarray(0, 6).toString("ascii"));
-  if (extension === "webp") {
-    return buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
-      buffer.subarray(8, 12).toString("ascii") === "WEBP";
-  }
-  if (extension === "avif") return buffer.subarray(4, 12).toString("ascii").includes("ftypavif");
-  return false;
+function imageExtensionFromSignature(buffer) {
+  if (buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return "png";
+  if (buffer[0] === 0xff && buffer[1] === 0xd8) return "jpg";
+  if (["GIF87a", "GIF89a"].includes(buffer.subarray(0, 6).toString("ascii"))) return "gif";
+  if (buffer.subarray(0, 4).toString("ascii") === "RIFF" &&
+      buffer.subarray(8, 12).toString("ascii") === "WEBP") return "webp";
+  if (buffer.subarray(4, 12).toString("ascii").includes("ftypavif")) return "avif";
+  return null;
 }
 
 async function fetchImageBlob(token, candidate, maximumImageBytes) {
@@ -53,10 +49,11 @@ async function fetchImageBlob(token, candidate, maximumImageBytes) {
     throw new Error(`An uploaded image for ${candidate.project} is outside the configured size limit.`);
   }
   const buffer = Buffer.from(blob.content.replace(/\s/g, ""), "base64");
-  if (buffer.length !== blob.size || !hasImageSignature(buffer, candidate.extension)) {
-    throw new Error(`An uploaded image for ${candidate.project} did not match its raster format.`);
+  const extension = imageExtensionFromSignature(buffer);
+  if (buffer.length !== blob.size || !extension) {
+    throw new Error(`An uploaded image for ${candidate.project} did not match a supported raster format or its declared size.`);
   }
-  return buffer;
+  return { buffer, extension };
 }
 
 export async function prepareProjectMedia({
@@ -87,8 +84,8 @@ export async function prepareProjectMedia({
 
     const selectedIndex = chooseIndex(available.length);
     const selected = available[selectedIndex];
-    const buffer = await fetchImageBlob(token, selected, maximumImageBytes);
-    const fileName = `${safeProjectSlug(project.name)}-${projectIndex + 1}.${selected.extension}`;
+    const { buffer, extension } = await fetchImageBlob(token, selected, maximumImageBytes);
+    const fileName = `${safeProjectSlug(project.name)}-${projectIndex + 1}.${extension}`;
     const filePath = path.join(targetDirectory, fileName);
     await fs.mkdir(targetDirectory, { recursive: true });
     await fs.writeFile(filePath, buffer);
