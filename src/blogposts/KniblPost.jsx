@@ -5,7 +5,7 @@ export const meta = {
   desc: "a browser-based (and ios?) knowledge app for notes, files, sync, journaling, and chat",
   slug: "knibl",
   date: "6/2/2026",
-  tag: "Development",
+  tag: "Projects",
   headerPhotos: [
     "/chat1.png",
     "/analytics2.png",

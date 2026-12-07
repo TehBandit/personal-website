@@ -94,6 +94,9 @@ current window's metadata, project list, and word limits before each request.
 
 The JSON renderer—not the model—owns the actual React and Tailwind classes. This
 prevents generated executable markup and guarantees a consistent devlog layout.
+Every generated post uses the `Devlogs` category (`meta.tag`), enforced by the
+generation requirements and JSON schema. Project articles use `Projects`; the
+blog page derives its tag filters directly from post metadata.
 Each post title is derived from the coverage window as
 `Devlog: [start date] - [end date]`, while the subtitle is a single-line summary
 of the full period. Every active repository is represented once using its public

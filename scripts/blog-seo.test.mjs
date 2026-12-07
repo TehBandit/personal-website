@@ -11,7 +11,7 @@ const post = {
   meta: {
     title: "Screen Time shields and timers", seoTitle: "iOS Screen Time API troubleshooting",
     slug: "ios-screen-time-timed-access", desc: "Real authorization and timer fixes.",
-    date: "2026-11-12", modified: "2026-11-12", tag: "Development",
+    date: "2026-11-12", modified: "2026-11-12", tag: "Projects",
     socialImage: "/social/ios-screen-time-timed-access.png",
     socialImageAlt: "Screen Time troubleshooting", socialImageWidth: 1200, socialImageHeight: 630,
   },

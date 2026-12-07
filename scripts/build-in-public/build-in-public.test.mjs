@@ -493,7 +493,7 @@ function postFixture(overrides = {}) {
       title: "Devlog: July 19, 2026 - July 26, 2026",
       description: "a short look at what shipped and what is still taking shape",
       slug: "building-in-public-2026-07-26",
-      tag: "Development",
+      tag: "Devlogs",
       date: "2026-07-26",
       periodStart: "2026-07-19T12:00:00-04:00",
       periodEnd: "2026-07-26T12:00:00-04:00",
@@ -537,6 +537,14 @@ const validationOptions = {
 
 test("valid generated post passes static and evidence checks", () => {
   assert.deepEqual(validateGeneratedPost(postFixture(), validationOptions), []);
+});
+
+test("generated devlogs reject other blog categories", () => {
+  for (const tag of ["Development", "Projects", "Personal"]) {
+    const post = postFixture();
+    post.meta.tag = tag;
+    assert.ok(validateGeneratedPost(post, validationOptions).some((error) => error.includes("/meta/tag")));
+  }
 });
 
 test("validation preserves unconventional source wording instead of rejecting typos", () => {
