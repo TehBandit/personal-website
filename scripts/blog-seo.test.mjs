@@ -113,7 +113,15 @@ test("production components export crawlable blog HTML and internal links withou
     const index = await readFile(path.join(directory, "blog/index.html"), "utf8");
     assert.match(index, /href="\/blog\/ios-screen-time-timed-access"/);
     const related = await readFile(path.join(directory, "blog/grocery-battle/index.html"), "utf8");
-    assert.match(related, /href="\/blog\/ios-screen-time-timed-access"/);
+    const relatedSection = related.match(/<aside\b[^>]*aria-label="Related posts"[^>]*>([\s\S]*?)<\/aside>/);
+    assert(relatedSection, "the article includes crawlable related posts");
+    const relatedPaths = [...relatedSection[1].matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(relatedPaths.length, 3);
+    assert.equal(new Set(relatedPaths).size, relatedPaths.length);
+    for (const relatedPath of relatedPaths) {
+      assert(paths.includes(relatedPath), `related article ${relatedPath} has a prerendered page`);
+      assert.notEqual(relatedPath, "/blog/grocery-battle");
+    }
     const xml = await readFile(path.join(directory, "sitemap.xml"), "utf8");
     assert.match(xml, /ios-screen-time-timed-access/);
     assert.match(xml, /<loc>https:\/\/www\.marcustaylor\.org\/DueOrDie<\/loc>/);
