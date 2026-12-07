@@ -51,6 +51,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 - [iOS Screen Time API debugging guide](https://www.marcustaylor.org/blog/ios-screen-time-timed-access) covers the shields, timers, authorization, and persistence fixes in Due or Die.
 - Blog posts continue to use the existing JSX metadata/component format and shared page layout. Optional `seoTitle`, `author`, `modified`, and `socialImage` fields supply search and sharing metadata.
+- Use `meta.tag: "Devlogs"` for devlogs, `meta.tag: "Projects"` for other project articles, and `meta.tag: "Personal"` for personal posts. Blog filters derive their categories from these tags; the weekly generator enforces `Devlogs` automatically.
 - The normal deployment build runs `postbuild` to pre-render `/blog`, each public post, and the `/DueOrDie` product homepage using the same React application. The browser hydrates those pages; other routes retain their current client rendering. Vercel serves the generated HTML for these routes. No runtime server or new dependency is required.
 - Canonical URLs, Open Graph/Twitter tags, and JSON-LD share one metadata helper. Related-post links provide internal discovery. `sitemap.xml` is generated from the current public post list, and `robots.txt` advertises it while excluding API, OAuth, and guest-voting routes.
 - Run `npm run test:seo` for metadata escaping, dates, canonical URLs, sitemap coverage, production-component static rendering, internal links, and social image checks. The publishing CI runs these checks before its normal production build.

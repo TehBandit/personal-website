@@ -42,7 +42,7 @@ export const generatedPostSchema = {
           type: "string",
           pattern: "^building-in-public-[0-9]{4}-[0-9]{2}-[0-9]{2}$",
         },
-        tag: { type: "string", const: "Development" },
+        tag: { type: "string", const: "Devlogs" },
         date: { type: "string", pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
         periodStart: { type: "string", minLength: 20, maxLength: 40 },
         periodEnd: { type: "string", minLength: 20, maxLength: 40 },

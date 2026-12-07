@@ -27,7 +27,7 @@ const response = await client.responses.create({
     `Use this metadata exactly: ${JSON.stringify({
       title: window.title,
       slug: window.slug,
-      tag: "Development",
+      tag: "Devlogs",
       date: window.date,
       periodStart: window.periodStart,
       periodEnd: window.periodEnd,

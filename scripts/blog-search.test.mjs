@@ -25,18 +25,23 @@ test("JSX indexing includes article text, entities, inline code and code blocks,
 });
 
 const articles = [
-  { meta: { title: "Screen Time", desc: "Timers", tag: "Development" }, searchText: "AuthorizationCenter restores permissions" },
+  { meta: { title: "Screen Time", desc: "Timers", tag: "Projects" }, searchText: "AuthorizationCenter restores permissions" },
   { meta: { title: "New York", desc: "Moving", tag: "Personal" }, searchText: "A housewarming party in Brooklyn" },
-  { meta: { title: "Weekly update", tag: "Development" }, projects: [{ name: "Due or Die", bullets: [{ text: "Improved reminders" }], summary: { text: "No stale notifications" } }] },
+  { meta: { title: "Weekly update", tag: "Devlogs" }, projects: [{ name: "Due or Die", bullets: [{ text: "Improved reminders" }], summary: { text: "No stale notifications" } }] },
   { meta: { title: "A small note" } },
 ];
 const index = createSearchIndex(articles);
 
 test("tags use OR, search combines with tags, and clearing filters restores the original order", () => {
   assert.deepEqual(filterPosts(index, "", ["Personal"]), [articles[1]]);
-  assert.deepEqual(filterPosts(index, "", ["Development", "Personal"]), articles.slice(0, 3));
-  assert.deepEqual(filterPosts(index, "Brooklyn", ["Personal", "Development"]), [articles[1]]);
-  assert.deepEqual(filterPosts(index, "Brooklyn", ["Development"]), []);
+  assert.deepEqual(filterPosts(index, "", ["Projects"]), [articles[0]]);
+  assert.deepEqual(filterPosts(index, "", ["Devlogs"]), [articles[2]]);
+  assert.deepEqual(filterPosts(index, "", ["Projects", "Devlogs"]), [articles[0], articles[2]]);
+  assert.deepEqual(filterPosts(index, "", ["Projects", "Devlogs", "Personal"]), articles.slice(0, 3));
+  assert.deepEqual(filterPosts(index, "Brooklyn", ["Personal", "Projects"]), [articles[1]]);
+  assert.deepEqual(filterPosts(index, "Brooklyn", ["Projects"]), []);
+  assert.deepEqual(filterPosts(index, "reminders", ["Projects"]), []);
+  assert.deepEqual(filterPosts(index, "reminders", ["Devlogs"]), [articles[2]]);
   assert.deepEqual(filterPosts(index, "  \n ", []), articles);
   assert.deepEqual(filterPosts(index, "", ["General"]), [articles[3]]);
 });
@@ -48,7 +53,8 @@ test("search matches case-insensitive terms across metadata, full articles and g
   for (const query of ["Due or Die", "reminders", "stale notifications"]) {
     assert.deepEqual(filterPosts(index, query, []), [articles[2]]);
   }
-  assert.deepEqual(filterPosts(index, "development", []), [articles[0], articles[2]]);
+  assert.deepEqual(filterPosts(index, "projects", []), [articles[0]]);
+  assert.deepEqual(filterPosts(index, "devlogs", []), [articles[2]]);
   assert.deepEqual(filterPosts(index, "does-not-exist", []), []);
 });
 
@@ -77,12 +83,24 @@ test("Vite supplies searchable article bodies and the blog initially renders eve
   try {
     const { posts } = await server.ssrLoadModule("/src/blogposts/index.js");
     const { default: Blog } = await server.ssrLoadModule("/src/pages/Blog.jsx");
-    const results = filterPosts(createSearchIndex(posts), "grant_ineligible", ["Development"]);
+    const searchIndex = createSearchIndex(posts);
+    const results = filterPosts(searchIndex, "grant_ineligible", ["Projects"]);
     assert(results.some((post) => post.meta.slug === "ios-screen-time-timed-access"));
+    assert.deepEqual([...new Set(searchIndex.map(({ tag }) => tag))].sort(), ["Devlogs", "Personal", "Projects"]);
+    const devlogs = posts.filter((post) => post.generated);
+    const projects = posts.filter((post) => !post.generated && post.meta.tag !== "Personal");
+    assert(devlogs.length > 0);
+    assert(projects.length > 0);
+    assert.deepEqual(filterPosts(searchIndex, "", ["Devlogs"]), devlogs);
+    assert.deepEqual(filterPosts(searchIndex, "", ["Projects"]), projects);
+    assert.deepEqual(filterPosts(searchIndex, "", ["Projects", "Devlogs"]), posts.filter((post) => post.meta.tag !== "Personal"));
     const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/blog" }, createElement(Blog)));
     assert.match(html, /id="blog-search"/);
     assert.match(html, /aria-pressed="true"[^>]*>all posts/);
     assert.match(html, /aria-live="polite"/);
+    assert.match(html, /<button[^>]*>projects<\/button>/);
+    assert.match(html, /<button[^>]*>devlogs<\/button>/);
+    assert.doesNotMatch(html, /<button[^>]*>development<\/button>/);
     for (const post of posts) assert(html.includes(`href="/blog/${post.meta.slug}"`));
   } finally {
     await server.close();

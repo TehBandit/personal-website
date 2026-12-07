@@ -4,7 +4,7 @@ export const meta = {
   desc: "this is my first blog post to test the ant.design timeline component!",
   slug: "my-third-post",
   date: "8/25/2025",
-  tag: "Development",
+  tag: "Projects",
   headerPhotos: [],
 };
 

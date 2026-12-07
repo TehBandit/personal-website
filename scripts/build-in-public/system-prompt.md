@@ -51,6 +51,7 @@ source wording when doing so would cross this privacy boundary.
 
 - Use the exact metadata and exact project-name list supplied in the runtime
   requirements.
+- Set the blog category (`meta.tag`) to `Devlogs` for every weekly devlog.
 - Create exactly one section for every supplied project and no other sections.
 - Cover every major change supported by the evidence. Give each distinct major
   change its own bullet, using as many bullets as the week's work requires.

@@ -13,7 +13,7 @@ export const meta = {
   socialImageHeight: 630,
   slug: "ios-screen-time-timed-access",
   date: "2026-11-12",
-  tag: "Development",
+  tag: "Projects",
 };
 
 function Code({ children }) {

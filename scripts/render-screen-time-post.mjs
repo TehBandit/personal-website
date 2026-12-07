@@ -77,7 +77,7 @@ const html = `<!doctype html>
   <aside class="review-banner"><strong>Local review draft</strong> Prepared for approval. Nothing has been pushed, merged, or published.</aside>
   <main>
     <header class="post-heading">
-      <div class="eyebrow">Development · Due or Die</div>
+      <div class="eyebrow">${escapeHTML(meta.tag)} · Due or Die</div>
       <h1>${escapeHTML(meta.title)}</h1>
       <p class="description">${escapeHTML(meta.desc)}</p>
       <p class="metadata"><time datetime="${meta.date}">${escapeHTML(new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(meta.date + "T12:00:00Z")))}</time> · ${readMinutes} minute read · iOS / Swift / Expo</p>

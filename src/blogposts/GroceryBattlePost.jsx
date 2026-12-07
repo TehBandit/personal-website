@@ -6,7 +6,7 @@ export const meta = {
   desc: "no more wasted ingredients or making the same meals on repeat",
   slug: "grocery-battle",
   date: "2/28/2026",
-  tag: "Development",
+  tag: "Projects",
   headerPhotos: ["/gb1.png", "/gb2.png"],
 };
 

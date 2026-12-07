@@ -110,7 +110,7 @@ const evidencePayload = promptEvidence(collection.evidence, config.maximumPrompt
 const expectedMetadata = {
   title: window.title,
   slug: window.slug,
-  tag: "Development",
+  tag: "Devlogs",
   date: window.date,
   periodStart: window.periodStart,
   periodEnd: window.periodEnd,
