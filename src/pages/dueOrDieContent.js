@@ -5,6 +5,16 @@ export const IOS_DOWNLOAD_URL = "https://apps.apple.com/us/app/due-or-die-to-do-
 // Replace when the Android release is available. This is deliberately not a store URL.
 export const ANDROID_DOWNLOAD_URL = "https://google.com";
 
+export const dueOrDieMontage = {
+  src: "/due-or-die/mean-montage-v12.gif",
+  poster: "/due-or-die/mean-montage-v12-poster.png",
+  name: "Due or Die - mean montage",
+  description: "An illustrative Due or Die montage showing sarcastic missed-task taunts, an angry mascot, and a punishment typing challenge. Example tasks with editorial zooms and transitions.",
+  width: 1080,
+  height: 1920,
+  contentSize: "36829970 bytes",
+};
+
 export const dueOrDieFaqs = [
   {
     question: "What happens if I miss a deadline?",
@@ -60,6 +70,7 @@ export const dueOrDieMetadata = {
         inLanguage: "en",
         mainEntity: { "@id": SITE_URL + DUE_OR_DIE_PATH + "#app" },
         about: { "@id": SITE_URL + DUE_OR_DIE_PATH + "#app" },
+        image: { "@id": SITE_URL + DUE_OR_DIE_PATH + "#montage" },
       },
       {
         "@type": "MobileApplication",
@@ -79,6 +90,20 @@ export const dueOrDieMetadata = {
         author: { "@type": "Person", name: "Marcus Taylor", url: SITE_URL + "/" },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: IOS_DOWNLOAD_URL, description: "Free to download. In-app purchases available." },
         featureList: ["Optional punishment challenges for missed deadlines", "Escalating post-completion app lockouts", "Sarcastic missed-task taunts and mascot reactions", "Screen Time app and website blocking", "Task deadlines and recurring tasks", "Live countdowns", "Task reminders"],
+      },
+      {
+        "@type": "ImageObject",
+        "@id": SITE_URL + DUE_OR_DIE_PATH + "#montage",
+        name: dueOrDieMontage.name,
+        description: dueOrDieMontage.description,
+        contentUrl: SITE_URL + dueOrDieMontage.src,
+        thumbnailUrl: SITE_URL + dueOrDieMontage.poster,
+        encodingFormat: "image/gif",
+        width: dueOrDieMontage.width,
+        height: dueOrDieMontage.height,
+        contentSize: dueOrDieMontage.contentSize,
+        inLanguage: "en",
+        creator: { "@type": "Person", name: "Marcus Taylor", url: SITE_URL + "/" },
       },
       {
         "@type": "FAQPage",

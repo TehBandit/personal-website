@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlarmClock, CalendarCheck2, Check, ChevronDown, CircleCheck, Hourglass, LockKeyhole, MessageSquare, Puzzle, ShieldCheck } from "lucide-react";
 import PageSeo from "../components/PageSeo.jsx";
-import { ANDROID_DOWNLOAD_URL, IOS_DOWNLOAD_URL, dueOrDieFaqs, dueOrDieMetadata } from "./dueOrDieContent.js";
+import { ANDROID_DOWNLOAD_URL, IOS_DOWNLOAD_URL, dueOrDieFaqs, dueOrDieMetadata, dueOrDieMontage } from "./dueOrDieContent.js";
 import "./DueOrDie.css";
 
 function StoreIcon({ android = false }) {
@@ -50,6 +50,29 @@ function TaskPreview() {
   );
 }
 
+function MontagePreview() {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <section className="dod-shell dod-section dod-montage" id="mean-montage" aria-labelledby="dod-montage-title">
+      <div className="dod-section-heading">
+        <p className="dod-eyebrow">THE ATTITUDE COMES STANDARD.</p>
+        <h2 id="dod-montage-title">Your excuses.<br /><span>Its material.</span></h2>
+        <p>Missed tasks. Unsolicited commentary. A mascot getting progressively less impressed. See the attitude and a punishment challenge in this 14.5-second montage.</p>
+        <p>Automatic punishment is optional. Giving you a hard time? That comes with the app.</p>
+      </div>
+      <figure className="dod-montage-preview">
+        <img id="dod-montage-image" src={playing ? dueOrDieMontage.src : dueOrDieMontage.poster} alt={dueOrDieMontage.description} width={dueOrDieMontage.width} height={dueOrDieMontage.height} loading="lazy" decoding="async" aria-describedby="dod-montage-caption" />
+        <div className="dod-montage-controls">
+          <button type="button" className="dod-montage-toggle" aria-controls="dod-montage-image" aria-pressed={playing} onClick={() => setPlaying(!playing)}>{playing ? "Stop montage" : "Play montage"}</button>
+          <a href={dueOrDieMontage.src}>Open GIF (35 MB)</a>
+        </div>
+        <figcaption id="dod-montage-caption">Illustrative app montage. Example tasks, editorial zooms and transitions. Animation plays only when you choose.</figcaption>
+      </figure>
+    </section>
+  );
+}
+
 const tools = [
   { Icon: Hourglass, title: "The lockout gets longer.", text: "More missed deadlines in a day can mean a longer post-completion lockout. Finishing late doesn’t magically erase the consequences. Nice attempt, though." },
   { Icon: Puzzle, title: "Solve your way out.", text: "Clear a randomized challenge: math, a game, a CAPTCHA, or an optional selfie challenge. You had time to scroll. Find time for this." },
@@ -90,6 +113,8 @@ export default function DueOrDie() {
         </section>
 
         <div className="dod-manifesto"><div className="dod-shell"><span>“Just five more minutes.”</span><span className="dod-manifesto-divider" aria-hidden="true" /><strong>That’s how you got here.</strong><img src="/due-or-die/icon.png" alt="" width="48" height="48" loading="lazy" /></div></div>
+
+        <MontagePreview />
 
         <section className="dod-shell dod-section" id="how-it-works" aria-labelledby="dod-how-title">
           <div className="dod-section-heading"><p className="dod-eyebrow">ENABLE PUNISHMENT. TEST YOUR EXCUSES.</p><h2 id="dod-how-title">You had a deadline.<br /><span>You chose scrolling.</span></h2><p>Set a task, an exact deadline, and the distractions to block. Turn on punishment. Here’s what happens when “I’ll do it later” becomes “oops.”</p></div>

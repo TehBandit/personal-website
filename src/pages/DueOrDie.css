@@ -130,6 +130,16 @@ body:has(.dod-page) { background: #080a09; }
 .dod-section-heading h2, .dod-blocker-copy h2, .dod-final h2 { font-size: clamp(2.6rem, 4.7vw, 4rem); line-height: 1.08; letter-spacing: -.06em; margin-top: 1.2rem; }
 .dod-section-heading h2 span { color: var(--dod-muted); }
 .dod-section-heading > p:last-child { max-width: 450px; color: var(--dod-muted); margin-top: 1.4rem; }
+.dod-montage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 5rem; border-bottom: 1px solid var(--dod-line); }
+.dod-montage .dod-section-heading > p:not(.dod-eyebrow) { max-width: 450px; color: var(--dod-muted); margin-top: 1.4rem; }
+.dod-montage-preview { width: 100%; max-width: 330px; justify-self: center; }
+.dod-montage-preview > img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border: 1px solid var(--dod-line); border-radius: 10px; background: var(--dod-panel); }
+.dod-montage-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: 1rem; }
+.dod-montage-toggle { min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--dod-mint); border-radius: 7px; background: var(--dod-mint); color: var(--dod-bg); font: inherit; font-family: var(--dod-display); cursor: pointer; }
+.dod-montage-toggle:hover { background: var(--dod-fg); border-color: var(--dod-fg); }
+.dod-montage-toggle:focus-visible { outline: 3px solid var(--dod-mint); outline-offset: 6px; }
+.dod-montage-controls a { display: inline-flex; align-items: center; min-height: 44px; color: var(--dod-muted); text-decoration: underline; text-underline-offset: .2em; font-size: .8rem; }
+.dod-montage-preview figcaption { margin-top: 1rem; color: var(--dod-muted); font-size: .75rem; }
 .dod-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 3rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--dod-line); }
 .dod-steps li { padding: 2rem 2rem 0 0; }
 .dod-steps li + li { border-left: 1px solid var(--dod-line); padding-left: 2rem; }
@@ -214,7 +224,7 @@ body:has(.dod-page) { background: #080a09; }
   .dod-steps li, .dod-steps li + li { border-left: 0; padding: 1.7rem 0; }
   .dod-steps li + li { border-top: 1px solid var(--dod-line); }
   .dod-steps h3 { margin-top: .8rem; }
-  .dod-blocker-grid, .dod-features, .dod-faq { grid-template-columns: 1fr; gap: 2.8rem; }
+  .dod-blocker-grid, .dod-features, .dod-faq, .dod-montage { grid-template-columns: 1fr; gap: 2.8rem; }
   .dod-blocker-grid { padding-block: 60px; }
   .dod-blocker-copy { grid-row: 1; }
   .dod-screenshot-pair { max-width: 450px; width: 100%; margin-inline: auto; }
