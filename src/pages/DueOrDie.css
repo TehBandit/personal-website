@@ -71,10 +71,8 @@ body:has(.dod-page) { background: #080a09; }
 .dod-store span { display: grid; line-height: 1.25; }
 .dod-store small { font-size: .76rem; }
 .dod-store strong { font-family: var(--dod-display); font-size: 1.15rem; font-weight: 600; }
-.dod-store-ios { background: var(--dod-mint); color: var(--dod-bg) !important; border-color: var(--dod-mint); }
-.dod-store-ios:hover { background: #92dab1; transform: translateY(-2px); }
-.dod-store-android { color: var(--dod-muted) !important; }
-.dod-store-android:hover { background: var(--dod-panel-raised); transform: translateY(-2px); }
+.dod-store-ios, .dod-store-android { background: var(--dod-mint); color: var(--dod-bg) !important; border-color: var(--dod-mint); }
+.dod-store-ios:hover, .dod-store-android:hover { background: #92dab1; transform: translateY(-2px); }
 .dod-download-note { margin-top: 1rem !important; color: var(--dod-muted); font-size: .8rem; line-height: 1.8; }
 .dod-product-preview { position: relative; justify-self: center; width: 100%; max-width: 390px; padding: 30px 24px 0; }
 .dod-product-preview::before { content: ""; position: absolute; inset: 9% -10% 8%; z-index: -1; border-radius: 50%; border: 1px solid var(--dod-line); transform: rotate(-18deg); }
