@@ -2,8 +2,7 @@ import { SITE_URL } from "../seo/blog-seo.js";
 
 export const DUE_OR_DIE_PATH = "/DueOrDie";
 export const IOS_DOWNLOAD_URL = "https://apps.apple.com/us/app/due-or-die-to-do-app-blocker/id6792173694";
-// Replace when the Android release is available. This is deliberately not a store URL.
-export const ANDROID_DOWNLOAD_URL = "https://google.com";
+export const ANDROID_DOWNLOAD_URL = "https://play.google.com/store/apps/details?id=com.marcus99.aggrotodo";
 
 export const dueOrDieMontage = {
   src: "/due-or-die/mean-montage-v12.gif",
@@ -22,7 +21,7 @@ export const dueOrDieFaqs = [
   },
   {
     question: "What is Due or Die?",
-    answer: "Due or Die (also written DueOrDie) is a mean to-do app and app blocker for iPhone, made by Marcus Taylor. It combines deadlines, reminders, and countdowns with optional punishments for procrastination: app lockouts, randomized challenges, and escalating consequences when tasks go overdue.",
+    answer: "Due or Die (also written DueOrDie) is a mean to-do app and app blocker for iPhone and Android, made by Marcus Taylor. It combines deadlines, reminders, and countdowns with optional punishments for procrastination: app lockouts, randomized challenges, and escalating consequences when tasks go overdue.",
   },
   {
     question: "How does the app blocker work?",
@@ -38,17 +37,17 @@ export const dueOrDieFaqs = [
   },
   {
     question: "Is Due or Die free?",
-    answer: "Due or Die is free to download on the App Store and offers in-app purchases. Check the App Store listing for current purchase options and pricing in your region.",
+    answer: "Due or Die is free to download on the App Store and Google Play and offers in-app purchases. Check your store listing for current purchase options and pricing in your region.",
   },
   {
     question: "Is Due or Die available on Android?",
-    answer: "Not yet. Due or Die is currently available for iPhone. An Android version is coming soon; there is no Google Play download available yet.",
+    answer: "Yes. Download Due or Die for Android on Google Play, or get the iPhone version on the App Store. Use the download buttons on this page to choose your platform.",
   },
 ];
 
 export const dueOrDieMetadata = {
-  title: "Due or Die — To-Do App & App Blocker for iPhone",
-  description: "The mean to-do app and app blocker for iPhone. Miss deadlines, face optional punishment challenges and escalating app lockouts. Earn your distractions back.",
+  title: "Due or Die — To-Do App & App Blocker for iPhone & Android",
+  description: "The mean to-do app and app blocker for iPhone and Android. Miss deadlines, face optional punishment challenges and escalating app lockouts. Earn your distractions back.",
   url: SITE_URL + DUE_OR_DIE_PATH,
   type: "website",
   siteName: "Due or Die",
@@ -65,7 +64,7 @@ export const dueOrDieMetadata = {
         "@type": "WebPage",
         "@id": SITE_URL + DUE_OR_DIE_PATH,
         url: SITE_URL + DUE_OR_DIE_PATH,
-        name: "Due or Die — To-Do App & App Blocker for iPhone",
+        name: "Due or Die — To-Do App & App Blocker for iPhone & Android",
         description: "Due or Die is a mean to-do app and app blocker for iPhone with optional punishment challenges, escalating app lockouts, and sarcastic commentary for missed deadlines.",
         inLanguage: "en",
         mainEntity: { "@id": SITE_URL + DUE_OR_DIE_PATH + "#app" },
@@ -80,16 +79,16 @@ export const dueOrDieMetadata = {
         url: SITE_URL + DUE_OR_DIE_PATH,
         description: "A mean to-do app and app blocker with optional punishments for procrastination. Miss deadlines to face randomized challenges and escalating post-completion lockouts for your selected distracting apps. Includes task reminders, countdowns, and a sarcastic mascot.",
         applicationCategory: "ProductivityApplication",
-        operatingSystem: "iOS",
-        availableOnDevice: "iPhone",
+        operatingSystem: ["iOS", "Android"],
+        availableOnDevice: ["iPhone", "Android phone"],
         inLanguage: "en",
         image: SITE_URL + "/due-or-die/icon.png",
-        downloadUrl: IOS_DOWNLOAD_URL,
-        installUrl: IOS_DOWNLOAD_URL,
-        sameAs: [IOS_DOWNLOAD_URL],
+        downloadUrl: [IOS_DOWNLOAD_URL, ANDROID_DOWNLOAD_URL],
+        installUrl: [IOS_DOWNLOAD_URL, ANDROID_DOWNLOAD_URL],
+        sameAs: [IOS_DOWNLOAD_URL, ANDROID_DOWNLOAD_URL],
         author: { "@type": "Person", name: "Marcus Taylor", url: SITE_URL + "/" },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: IOS_DOWNLOAD_URL, description: "Free to download. In-app purchases available." },
-        featureList: ["Optional punishment challenges for missed deadlines", "Escalating post-completion app lockouts", "Sarcastic missed-task taunts and mascot reactions", "Screen Time app and website blocking", "Task deadlines and recurring tasks", "Live countdowns", "Task reminders"],
+        featureList: ["Optional punishment challenges for missed deadlines", "Escalating post-completion app lockouts", "Sarcastic missed-task taunts and mascot reactions", "Screen Time app and website blocking on iPhone", "Task deadlines and recurring tasks", "Live countdowns", "Task reminders"],
       },
       {
         "@type": "ImageObject",

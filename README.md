@@ -59,9 +59,9 @@ If you are developing a production application, we recommend using TypeScript wi
 ## Due or Die homepage
 
 - `/DueOrDie` is the canonical product homepage. The portfolio project and Screen Time article link here; the iOS download buttons retain the existing App Store URL.
-- Product links, FAQs, and structured data are in `src/pages/dueOrDieContent.js`. Android is visibly marked coming soon and temporarily links to `https://google.com` as requested. Replace `ANDROID_DOWNLOAD_URL` at launch, update its labels and FAQ, and only then add Android availability to the application schema.
+- Product links, FAQs, and structured data are in `src/pages/dueOrDieContent.js`. The homepage and accountability article share the App Store and Google Play URLs. The FAQ and application schema include Android availability.
 - `public/due-or-die/` contains the original app icon and App Store screenshots sourced from `D:/aggro-to-do`. The bundled DM Sans and Space Grotesk fonts include their font licenses.
 - On Windows, `powershell -NoProfile -File scripts/render-due-or-die-social.ps1` regenerates the 1200 × 630 social card from the local artwork and fonts.
-- The mean montage below the hero uses `public/due-or-die/mean-montage-v12.gif` with a still PNG preview. Play/stop controls keep the 35 MiB GIF out of the initial page load and avoid automatic motion. Its shared dimensions, description, and `ImageObject` schema live in `src/pages/dueOrDieContent.js`.
+- The mean montage below the hero uses `public/due-or-die/mean-montage-v12.gif` with a still PNG preview. The GIF loads lazily, plays and loops automatically, and retains a stop control. Reduced-motion users start with the still preview and can choose to play it. Its shared dimensions, description, and `ImageObject` schema live in `src/pages/dueOrDieContent.js`.
 - `PageSeo` shares canonical, social, and JSON-LD rendering with the blog. Application and FAQ schema reflect visible content. Ratings are deliberately omitted; this markup does not guarantee a Google app or FAQ rich result.
 - The existing wildcard robots rule permits search crawlers, including OAI-SearchBot and Claude-SearchBot, while preserving exclusions for API, OAuth, and guest-voting routes. Check hosting firewall settings separately before launch.

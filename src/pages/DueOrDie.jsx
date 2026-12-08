@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { AlarmClock, CalendarCheck2, Check, ChevronDown, CircleCheck, Hourglass, LockKeyhole, MessageSquare, Puzzle, ShieldCheck } from "lucide-react";
 import PageSeo from "../components/PageSeo.jsx";
@@ -19,8 +19,8 @@ function DownloadButtons() {
       <a className="dod-store dod-store-ios" href={IOS_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" aria-label="Download Due or Die for iOS on the App Store">
         <StoreIcon /><span><small>Download for iOS</small><strong>App Store</strong></span>
       </a>
-      <a className="dod-store dod-store-android" href={ANDROID_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer nofollow" aria-label="Due or Die for Android is coming soon; opens Google placeholder">
-        <StoreIcon android /><span><small>Android · Coming soon</small><strong>Google Play</strong></span>
+      <a className="dod-store dod-store-android" href={ANDROID_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" aria-label="Download Due or Die for Android on Google Play">
+        <StoreIcon android /><span><small>Download for Android</small><strong>Google Play</strong></span>
       </a>
     </div>
   );
@@ -50,8 +50,24 @@ function TaskPreview() {
   );
 }
 
+function subscribeToReducedMotion(callback) {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  preference.addEventListener("change", callback);
+  return () => preference.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function getServerReducedMotionSnapshot() {
+  return true;
+}
+
 function MontagePreview() {
-  const [playing, setPlaying] = useState(false);
+  const reducedMotion = useSyncExternalStore(subscribeToReducedMotion, getReducedMotionSnapshot, getServerReducedMotionSnapshot);
+  const [playbackOverride, setPlaybackOverride] = useState(null);
+  const playing = playbackOverride ?? !reducedMotion;
 
   return (
     <section className="dod-shell dod-section dod-montage" id="mean-montage" aria-labelledby="dod-montage-title">
@@ -64,10 +80,10 @@ function MontagePreview() {
       <figure className="dod-montage-preview">
         <img id="dod-montage-image" src={playing ? dueOrDieMontage.src : dueOrDieMontage.poster} alt={dueOrDieMontage.description} width={dueOrDieMontage.width} height={dueOrDieMontage.height} loading="lazy" decoding="async" aria-describedby="dod-montage-caption" />
         <div className="dod-montage-controls">
-          <button type="button" className="dod-montage-toggle" aria-controls="dod-montage-image" aria-pressed={playing} onClick={() => setPlaying(!playing)}>{playing ? "Stop montage" : "Play montage"}</button>
+          <button type="button" className="dod-montage-toggle" aria-controls="dod-montage-image" aria-pressed={playing} onClick={() => setPlaybackOverride(!playing)}>{playing ? "Stop montage" : "Play montage"}</button>
           <a href={dueOrDieMontage.src}>Open GIF (35 MB)</a>
         </div>
-        <figcaption id="dod-montage-caption">Illustrative app montage. Example tasks, editorial zooms and transitions. Animation plays only when you choose.</figcaption>
+        <figcaption id="dod-montage-caption">Illustrative app montage. Example tasks, editorial zooms and transitions. Loops automatically. Use Stop montage for a still preview.</figcaption>
       </figure>
     </section>
   );
@@ -107,7 +123,7 @@ export default function DueOrDie() {
             <p className="dod-hero-description">Due or Die is the mean to-do app and app blocker for serial procrastinators. Miss a deadline with punishment enabled and your selected distractions stay locked. Finish the task. Clear the penalty. Earn your apps back.</p>
             <p className="dod-punishment-note">Punishment is optional. The attitude comes standard.</p>
             <DownloadButtons />
-            <p className="dod-download-note">Free to download. In-app purchases available.<br />Available for iPhone. Android coming soon.</p>
+            <p className="dod-download-note">Free to download. In-app purchases available.<br />Available for iPhone and Android.</p>
           </div>
           <TaskPreview />
         </section>
@@ -154,7 +170,7 @@ export default function DueOrDie() {
           <div className="dod-questions">{dueOrDieFaqs.map(({ question, answer }) => <details key={question}><summary>{question}<ChevronDown size={20} aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
         </section>
 
-        <section className="dod-final" id="download" aria-labelledby="dod-download-title"><div className="dod-shell dod-final-inner"><img src="/due-or-die/icon.png" alt="" width="100" height="100" loading="lazy" /><p className="dod-eyebrow">YOU KNOW EXACTLY WHY YOU’RE HERE.</p><h2 id="dod-download-title">Get the app.<br /><span>Lose the excuses.</span></h2><p className="dod-final-copy">Your next deadline deserves a better ending than “tomorrow.”</p><DownloadButtons /><p className="dod-download-note">Due or Die for iPhone · Free to download with in-app purchases.<br />Android is coming soon.</p></div></section>
+        <section className="dod-final" id="download" aria-labelledby="dod-download-title"><div className="dod-shell dod-final-inner"><img src="/due-or-die/icon.png" alt="" width="100" height="100" loading="lazy" /><p className="dod-eyebrow">YOU KNOW EXACTLY WHY YOU’RE HERE.</p><h2 id="dod-download-title">Get the app.<br /><span>Lose the excuses.</span></h2><p className="dod-final-copy">Your next deadline deserves a better ending than “tomorrow.”</p><DownloadButtons /><p className="dod-download-note">Due or Die for iPhone · Free to download with in-app purchases.<br />Also available for Android on Google Play.</p></div></section>
       </main>
       <footer className="dod-shell dod-footer"><Brand footer /><div><Link to="/">Made by Marcus Taylor</Link><Link to="/contact">Contact & support</Link><a href={IOS_DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">App Store</a></div></footer>
     </div>

@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { IOS_DOWNLOAD_URL } from "../pages/dueOrDieContent.js";
+import { ANDROID_DOWNLOAD_URL, IOS_DOWNLOAD_URL } from "../pages/dueOrDieContent.js";
 import "./DueOrDieAccountabilityPost.css";
 
 export const meta = {
@@ -8,6 +8,7 @@ export const meta = {
   desc: "Meet Due or Die, the mean to-do app and iPhone app blocker with optional punishments, escalating lockouts, and accountability for missed deadlines.",
   slug: "mean-to-do-app-blocker-punishments",
   date: "2026-12-06",
+  modified: "2026-12-08",
   author: "Marcus Taylor",
   tag: "Projects",
   socialImage: "/due-or-die/social-preview.png",
@@ -246,15 +247,18 @@ export default function DueOrDieAccountabilityPost() {
       </p>
       <h3>Is Due or Die free, and is it on Android?</h3>
       <p>
-        Due or Die is currently available for iPhone; Android is coming soon. It is free to
-        download, with paid app access and in-app purchases. Check the{" "}
-        <a href={IOS_DOWNLOAD_URL}>App Store listing</a> for current access options, trial eligibility,
-        and regional pricing.
+        Due or Die is available for iPhone and Android. It is free to download, with paid
+        app access and in-app purchases. Check the{" "}
+        <a href={IOS_DOWNLOAD_URL}>App Store listing</a> or{" "}
+        <a href={ANDROID_DOWNLOAD_URL}>Google Play listing</a> for current access options,
+        trial eligibility, and regional pricing.
       </p>
 
       <p className="dod-post-cta">
         <strong>Your to-do list can have consequences.</strong> If reminders alone keep losing to
-        your distractions, <a href={IOS_DOWNLOAD_URL}>download Due or Die for iPhone</a> or{" "}
+        your distractions, download Due or Die for{" "}
+        <a href={IOS_DOWNLOAD_URL}>iPhone</a> or{" "}
+        <a href={ANDROID_DOWNLOAD_URL}>Android</a>, or{" "}
         <a href="/DueOrDie">explore the app and its punishment system</a>. Set the deadline.
         Do the work. Give the mascot less material.
       </p>

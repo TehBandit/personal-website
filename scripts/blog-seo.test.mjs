@@ -89,7 +89,8 @@ test("production components export crawlable blog HTML and internal links withou
     assert.match(landing, /data-prerendered="true"/);
     assert.match(landing, /Miss a deadline/);
     assert.match(landing, /Automatic punishment is optional/);
-    assert.match(landing, /Android.*Coming soon/);
+    assert.match(landing, /Download for Android/);
+    assert.doesNotMatch(landing, /[Cc]oming soon|Google placeholder/);
     assert.equal((landing.match(/<h1\b/g) ?? []).length, 1);
     assert.equal((landing.match(/rel="canonical"/g) ?? []).length, 1);
     assert.match(landing, /rel="canonical" href="https:\/\/www\.marcustaylor\.org\/DueOrDie"/);
@@ -99,9 +100,11 @@ test("production components export crawlable blog HTML and internal links withou
     assert(landing.includes(`href="${ANDROID_DOWNLOAD_URL}"`));
     const landingSchema = JSON.parse(landing.match(/<script[^>]*type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const app = landingSchema["@graph"].find((entity) => entity["@type"] === "MobileApplication");
-    assert.equal(app.operatingSystem, "iOS");
-    assert.equal(app.downloadUrl, IOS_DOWNLOAD_URL);
-    assert(!JSON.stringify(app).includes(ANDROID_DOWNLOAD_URL));
+    assert.deepEqual(app.operatingSystem, ["iOS", "Android"]);
+    assert.deepEqual(app.downloadUrl, [IOS_DOWNLOAD_URL, ANDROID_DOWNLOAD_URL]);
+    const accountability = await readFile(path.join(directory, "blog/mean-to-do-app-blocker-punishments/index.html"), "utf8");
+    assert(accountability.includes(`href="${ANDROID_DOWNLOAD_URL}"`));
+    assert.doesNotMatch(accountability, /Android is coming soon/);
     const faq = landingSchema["@graph"].find((entity) => entity["@type"] === "FAQPage");
     assert.equal(faq.mainEntity.length, dueOrDieFaqs.length);
     for (const { question, answer } of dueOrDieFaqs) {
