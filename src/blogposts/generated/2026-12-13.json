@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 4,
+  "meta": {
+    "title": "Devlog: December 6, 2026 - December 13, 2026",
+    "description": "a week of new product pages, clearer interactive feedback, and ongoing creative workflow experiments.",
+    "slug": "building-in-public-2026-12-13",
+    "tag": "Devlogs",
+    "date": "2026-12-13",
+    "periodStart": "2026-12-06T12:00:00-05:00",
+    "periodEnd": "2026-12-13T12:00:00-05:00",
+    "headerPhotos": []
+  },
+  "projects": [
+    {
+      "name": "Due or Die",
+      "url": "https://apps.apple.com/us/app/due-or-die-to-do-app-blocker/id6792173694",
+      "image": "/build-in-public/2026-12-13/due-or-die-1.jpg",
+      "changes": {
+        "additions": 4366,
+        "deletions": 0
+      },
+      "bullets": [
+        {
+          "text": "continued work on video.",
+          "evidenceIds": [
+            "e5"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i'm still working through the video side of due or die, which is a lot less glamorous than simply pressing play.",
+        "evidenceIds": [
+          "e5"
+        ]
+      }
+    },
+    {
+      "name": "Personal Website",
+      "url": "https://www.marcustaylor.org/",
+      "image": "/build-in-public/2026-12-13/personal-website-2.png",
+      "changes": {
+        "additions": 641,
+        "deletions": 126
+      },
+      "bullets": [
+        {
+          "text": "fixed devlog media publishing so supported images keep the correct format when their uploaded filename is misleading.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "text": "updated related-post checks so growing the blog does not block publishing when recommendations change.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        {
+          "text": "published a due or die accountability article and separated project articles, devlogs, and personal posts into clearer blog categories.",
+          "evidenceIds": [
+            "e3"
+          ]
+        },
+        {
+          "text": "added a due or die homepage montage with motion preferences and playback controls considered.",
+          "evidenceIds": [
+            "e6",
+            "e7"
+          ]
+        },
+        {
+          "text": "made due or die available through both iphone and android store listings across the homepage and article.",
+          "evidenceIds": [
+            "e7"
+          ]
+        },
+        {
+          "text": "matched the android download buttons to the existing green download-button treatment.",
+          "evidenceIds": [
+            "e8"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i spent some time making the site better at representing the work it links to, while also removing a few ways a weekly post could trip over itself.",
+        "evidenceIds": [
+          "e1",
+          "e2",
+          "e3",
+          "e6",
+          "e7",
+          "e8"
+        ]
+      }
+    },
+    {
+      "name": "Private Project 10",
+      "url": null,
+      "image": null,
+      "changes": {
+        "additions": 1678,
+        "deletions": 105
+      },
+      "bullets": [
+        {
+          "text": "continued building an authored-scene and commenting workflow for creative review.",
+          "evidenceIds": [
+            "e9"
+          ]
+        },
+        {
+          "text": "improved recovery coverage for interrupted rerenders so saved work can remain available for retry, cancellation, or deletion.",
+          "evidenceIds": [
+            "e10"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "this is still taking shape, but the creative review flow is getting more concrete and less fragile around rerenders.",
+        "evidenceIds": [
+          "e9",
+          "e10"
+        ]
+      }
+    },
+    {
+      "name": "Private Project 4",
+      "url": null,
+      "image": null,
+      "changes": {
+        "additions": 275,
+        "deletions": 13
+      },
+      "bullets": [
+        {
+          "text": "added clearer weapon windup and charge feedback so combat exchanges are easier to read.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        {
+          "text": "added visual cues for burn, poison, shields, and healing actions during combat.",
+          "evidenceIds": [
+            "e4"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i wanted the combat to communicate more of what is happening without asking players to decipher the whole exchange from numbers alone.",
+        "evidenceIds": [
+          "e4"
+        ]
+      }
+    },
+    {
+      "name": "Private Project 8",
+      "url": "https://pressurewashworld.vercel.app/",
+      "image": "/build-in-public/2026-12-13/private-project-8-5.webp",
+      "changes": {
+        "additions": 47524,
+        "deletions": 310
+      },
+      "bullets": [
+        {
+          "text": "launched the pressure wash world website, expanding it beyond the initial coming-soon page.",
+          "evidenceIds": [
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "text": "added equipment resources for manuals, model identification, replacement parts, and model requests.",
+          "evidenceIds": [
+            "e15"
+          ]
+        },
+        {
+          "text": "added reviewed equipment records, resource pages, and source notes to support the growing catalog.",
+          "evidenceIds": [
+            "e15"
+          ]
+        },
+        {
+          "text": "added about and privacy pages, clearer advertising disclosures, privacy controls, and accessibility improvements across the site.",
+          "evidenceIds": [
+            "e16"
+          ]
+        },
+        {
+          "text": "updated analytics handling to respect regional consent, browser opt-outs, and global privacy control.",
+          "evidenceIds": [
+            "e17"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "this became a much more complete resource site this week, with the unsexy but necessary privacy and accessibility work coming along for the ride.",
+        "evidenceIds": [
+          "e11",
+          "e12",
+          "e15",
+          "e16",
+          "e17"
+        ]
+      }
+    }
+  ]
+}
