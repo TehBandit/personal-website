@@ -82,6 +82,17 @@ test("production components export crawlable blog HTML and internal links withou
     assert.equal((article.match(/rel="canonical"/g) ?? []).length, 1);
     assert.equal((article.match(/<h1\b/g) ?? []).length, 1);
     assert.match(article, /<main\b/);
+    assert(paths.includes("/blog/pressure-wash-world"));
+    const pressureWashWorld = await readFile(path.join(directory, "blog/pressure-wash-world/index.html"), "utf8");
+    assert.match(pressureWashWorld, /<h1[^>]*>Pressure Wash World:/);
+    assert.equal((pressureWashWorld.match(/<h1\b/g) ?? []).length, 1);
+    assert.match(pressureWashWorld, /rel="canonical" href="https:\/\/www\.marcustaylor\.org\/blog\/pressure-wash-world"/);
+    assert.match(pressureWashWorld, /property="og:image" content="https:\/\/www\.marcustaylor\.org\/social\/pressure-wash-world\.png"/);
+    assert.match(pressureWashWorld, /href="https:\/\/www\.pressurewashworld\.com\/manuals" target="_blank" rel="noopener noreferrer"/);
+    assert.match(pressureWashWorld, /href="https:\/\/www\.pressurewashworld\.com\/find-providers" target="_blank" rel="noopener noreferrer"/);
+    const pressureWashWorldSchema = JSON.parse(pressureWashWorld.match(/<script[^>]*type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(pressureWashWorldSchema["@graph"][0]["@type"], "BlogPosting");
+    assert.equal(pressureWashWorldSchema["@graph"][0].datePublished, "2026-12-14");
     const schema = article.match(/<script[^>]*type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.equal(JSON.parse(schema[1])["@graph"][0]["@type"], "BlogPosting");
     const landing = await readFile(path.join(directory, "DueOrDie/index.html"), "utf8");
@@ -115,6 +126,7 @@ test("production components export crawlable blog HTML and internal links withou
     assert.equal(deployment.rewrites.find(({ source }) => source === "/DueOrDie").destination, "/DueOrDie/index.html");
     const index = await readFile(path.join(directory, "blog/index.html"), "utf8");
     assert.match(index, /href="\/blog\/ios-screen-time-timed-access"/);
+    assert.match(index, /href="\/blog\/pressure-wash-world"/);
     const related = await readFile(path.join(directory, "blog/grocery-battle/index.html"), "utf8");
     const relatedSection = related.match(/<aside\b[^>]*aria-label="Related posts"[^>]*>([\s\S]*?)<\/aside>/);
     assert(relatedSection, "the article includes crawlable related posts");
@@ -127,6 +139,7 @@ test("production components export crawlable blog HTML and internal links withou
     }
     const xml = await readFile(path.join(directory, "sitemap.xml"), "utf8");
     assert.match(xml, /ios-screen-time-timed-access/);
+    assert.match(xml, /<loc>https:\/\/www\.marcustaylor\.org\/blog\/pressure-wash-world<\/loc>/);
     assert.match(xml, /<loc>https:\/\/www\.marcustaylor\.org\/DueOrDie<\/loc>/);
     assert.equal((xml.match(/<loc>/g) ?? []).length, paths.length + 7);
   } finally {
@@ -144,6 +157,13 @@ test("Due or Die social artwork matches the metadata dimensions", async () => {
 
 test("social preview asset matches its published dimensions", async () => {
   const image = await readFile(new URL("../public/social/ios-screen-time-timed-access.png", import.meta.url));
+  assert.equal(image.subarray(1, 4).toString(), "PNG");
+  assert.equal(image.readUInt32BE(16), 1200);
+  assert.equal(image.readUInt32BE(20), 630);
+});
+
+test("Pressure Wash World social preview matches its published dimensions", async () => {
+  const image = await readFile(new URL("../public/social/pressure-wash-world.png", import.meta.url));
   assert.equal(image.subarray(1, 4).toString(), "PNG");
   assert.equal(image.readUInt32BE(16), 1200);
   assert.equal(image.readUInt32BE(20), 630);

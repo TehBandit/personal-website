@@ -214,6 +214,7 @@ const projects = [
   { title: "grocery battle", desc: "Eliminate wasted leftovers with a bracket-style meal planner and grocery list generator.", href: "/grocerybattle", icon: "swords" },
   { title: "knibl", desc: "AI-enabled connected file editing, storage and sync.", href: "https://www.knibl.net/", img: "/knibble%20logo%20mini.png", external: true },
   { title: "Due or Die", desc: "A meaner task planner where deadlines have consequences.", href: "/DueOrDie", img: "/due-or-die/icon.png" },
+  { title: "Pressure Wash World", desc: "Pressure washing guides, equipment manuals, replacement parts, and local professionals in one place.", href: "https://www.pressurewashworld.com/", img: "/pressure-wash-world/icon.svg", external: true },
 ];
 
 function Home() {
@@ -338,7 +339,7 @@ function Home() {
           <div className="flex items-center gap-3 font-home-mono text-xs text-home-ink-soft">
             <time dateTime={posts[0].meta.date}>{formatDate(posts[0].meta.date).split("/").map((part) => part.padStart(2, "0")).join(".")}</time>
             <span className="h-px w-6 bg-home-ink/20" />
-            <span>dev log</span>
+            <span>{posts[0].meta.tag.toLowerCase()}</span>
           </div>
           <h3 className="mt-4 max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-home-ink md:text-4xl">
             {posts[0].meta.title}
