@@ -13,7 +13,7 @@
     "spellcheck:generated": "node scripts/build-in-public/spellcheck.mjs",
     "smoke:build-in-public-schema": "node scripts/build-in-public/schema-smoke.mjs",
     "postbuild": "node scripts/prerender-blog.mjs",
-    "test:seo": "node --test scripts/blog-seo.test.mjs",
+    "test:seo": "node --test scripts/blog-seo.test.mjs scripts/due-or-die-pixel.test.mjs",
     "test:blog-search": "node --test scripts/blog-search.test.mjs"
   },
   "dependencies": {
