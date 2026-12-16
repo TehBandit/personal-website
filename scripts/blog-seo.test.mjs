@@ -98,6 +98,8 @@ test("production components export crawlable blog HTML and internal links withou
     const landing = await readFile(path.join(directory, "DueOrDie/index.html"), "utf8");
     assert(paths.includes("/DueOrDie"));
     assert.match(landing, /data-prerendered="true"/);
+    assert.match(landing, /<noscript><img[^>]*src="https:\/\/www\.facebook\.com\/tr\?id=2950766205294010&ev=PageView&noscript=1"[^>]*><\/noscript>/);
+    assert.doesNotMatch(article, /facebook\.com\/tr\?|fbevents\.js/);
     assert.match(landing, /Miss a deadline/);
     assert.match(landing, /Automatic punishment is optional/);
     assert.match(landing, /Download for Android/);
@@ -124,6 +126,7 @@ test("production components export crawlable blog HTML and internal links withou
     }
     const deployment = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
     assert.equal(deployment.rewrites.find(({ source }) => source === "/DueOrDie").destination, "/DueOrDie/index.html");
+    assert.equal(deployment.rewrites.find(({ source }) => source === "/dueordie").destination, "/DueOrDie/index.html");
     const index = await readFile(path.join(directory, "blog/index.html"), "utf8");
     assert.match(index, /href="\/blog\/ios-screen-time-timed-access"/);
     assert.match(index, /href="\/blog\/pressure-wash-world"/);

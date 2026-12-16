@@ -1,7 +1,8 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { AlarmClock, CalendarCheck2, Check, ChevronDown, CircleCheck, Hourglass, LockKeyhole, MessageSquare, Puzzle, ShieldCheck } from "lucide-react";
 import PageSeo from "../components/PageSeo.jsx";
+import { DUE_OR_DIE_PIXEL_ID, trackDueOrDiePageView } from "../analytics/dueOrDiePixel.js";
 import { ANDROID_DOWNLOAD_URL, IOS_DOWNLOAD_URL, dueOrDieFaqs, dueOrDieMetadata, dueOrDieMontage } from "./dueOrDieContent.js";
 import "./DueOrDie.css";
 
@@ -97,6 +98,15 @@ const tools = [
 ];
 
 export default function DueOrDie() {
+  const trackedPageView = useRef(false);
+
+  useEffect(() => {
+    // StrictMode replays effects in development; count each page mount once.
+    if (trackedPageView.current) return;
+    trackedPageView.current = true;
+    trackDueOrDiePageView();
+  }, []);
+
   useEffect(() => {
     // The project card sits near the bottom of the portfolio. Open the product
     // at its introduction while preserving direct links to individual sections.
@@ -106,6 +116,7 @@ export default function DueOrDie() {
   return (
     <div className="dod-page" id="top">
       <PageSeo metadata={dueOrDieMetadata} />
+      <noscript dangerouslySetInnerHTML={{ __html: `<img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${DUE_OR_DIE_PIXEL_ID}&ev=PageView&noscript=1" />` }} />
       <a className="dod-skip-link" href="#dod-main">Skip to content</a>
       <header className="dod-header">
         <nav className="dod-shell dod-nav" aria-label="Due or Die navigation">

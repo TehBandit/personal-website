@@ -20,6 +20,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/dueordie", "destination": "/DueOrDie/index.html" },
     { "source": "/DueOrDie", "destination": "/DueOrDie/index.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },

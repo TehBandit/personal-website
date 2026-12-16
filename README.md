@@ -58,6 +58,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Due or Die homepage
 
+- Meta Pixel `2950766205294010` loads on the Due or Die homepage and records a `PageView` per visit, including client-side navigation. `/dueordie` and `/DueOrDie` serve the same prerendered page with the no-JavaScript tracking image fallback.
 - `/DueOrDie` is the canonical product homepage. The portfolio project and Screen Time article link here; the iOS download buttons retain the existing App Store URL.
 - Product links, FAQs, and structured data are in `src/pages/dueOrDieContent.js`. The homepage and accountability article share the App Store and Google Play URLs. The FAQ and application schema include Android availability.
 - `public/due-or-die/` contains the original app icon and App Store screenshots sourced from `D:/aggro-to-do`. The bundled DM Sans and Space Grotesk fonts include their font licenses.
