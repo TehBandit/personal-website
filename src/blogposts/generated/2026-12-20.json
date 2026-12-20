@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 4,
+  "meta": {
+    "title": "Devlog: December 13, 2026 - December 20, 2026",
+    "description": "this week brought new public resources, stronger publishing safeguards, and a few useful experiments still taking shape.",
+    "slug": "building-in-public-2026-12-20",
+    "tag": "Devlogs",
+    "date": "2026-12-20",
+    "periodStart": "2026-12-13T12:00:00-05:00",
+    "periodEnd": "2026-12-20T12:00:00-05:00",
+    "headerPhotos": []
+  },
+  "projects": [
+    {
+      "name": "Personal Website",
+      "url": "https://www.marcustaylor.org/",
+      "image": "/build-in-public/2026-12-20/personal-website-1.png",
+      "changes": {
+        "additions": 300,
+        "deletions": 6
+      },
+      "bullets": [
+        {
+          "text": "added pressure wash world to the projects section and published an introduction to its guides, equipment resources, local-professional search, and training materials.",
+          "evidenceIds": [
+            "e5"
+          ]
+        },
+        {
+          "text": "updated earlier devlogs and the ongoing public label so pressure wash world is represented consistently.",
+          "evidenceIds": [
+            "e7"
+          ]
+        },
+        {
+          "text": "added visit tracking to the due or die landing page, including support for direct visits and in-app navigation.",
+          "evidenceIds": [
+            "e13"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i spent some time making the site a better home for the work that is now public. also, the project naming is finally less of a moving target.",
+        "evidenceIds": [
+          "e5",
+          "e7",
+          "e13"
+        ]
+      }
+    },
+    {
+      "name": "Pressure Wash World",
+      "url": "https://pressurewashworld.vercel.app/",
+      "image": "/build-in-public/2026-12-20/pressure-wash-world-2.webp",
+      "changes": {
+        "additions": 14256,
+        "deletions": 573
+      },
+      "bullets": [
+        {
+          "text": "launched a training directory and course-detail pages to make certification and training resources easier to explore.",
+          "evidenceIds": [
+            "e1"
+          ]
+        },
+        {
+          "text": "published seasonal gift coverage and new homeowner guides, including detergent troubleshooting and cleaning-decision help.",
+          "evidenceIds": [
+            "e2",
+            "e3",
+            "e9"
+          ]
+        },
+        {
+          "text": "improved article imagery and reduced repeated cover photos across recent posts.",
+          "evidenceIds": [
+            "e8"
+          ]
+        },
+        {
+          "text": "strengthened daily publishing standards so researched articles, product cards, prices, images, tables, and production checks are validated before release.",
+          "evidenceIds": [
+            "e10",
+            "e12"
+          ]
+        },
+        {
+          "text": "added recovery safeguards for missed daily articles and tighter checks for citations, approved product references, and article metadata.",
+          "evidenceIds": [
+            "e15",
+            "e16"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "this was mostly about making the resource more useful while putting firmer guardrails around the daily publishing flow. holiday content is fun, but a failed validation at breakfast is less festive.",
+        "evidenceIds": [
+          "e1",
+          "e9",
+          "e10",
+          "e12",
+          "e15",
+          "e16"
+        ]
+      }
+    },
+    {
+      "name": "Private Project 10",
+      "url": null,
+      "image": null,
+      "changes": {
+        "additions": 2058,
+        "deletions": 53
+      },
+      "bullets": [
+        {
+          "text": "work is in progress on optional cloud-assisted video planning and finished-cut review, with explicit consent, bounded media samples, account allowance checks, and no automatic edits or publishing.",
+          "evidenceIds": [
+            "e6"
+          ]
+        },
+        {
+          "text": "continued improving video revision workflows so replacements retain the existing output and previous successful export when a retry fails.",
+          "evidenceIds": [
+            "e11"
+          ]
+        },
+        {
+          "text": "improved error handling for a trending-audio feed so blocked, limited, slow, and unavailable responses give clearer retry guidance.",
+          "evidenceIds": [
+            "e11"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i'm still working through how to make assisted video feedback useful without making it feel like the software grabbed the wheel. the boring recovery paths got attention too, because they are only boring until they matter.",
+        "evidenceIds": [
+          "e6",
+          "e11"
+        ]
+      }
+    },
+    {
+      "name": "Private Project 4",
+      "url": null,
+      "image": null,
+      "changes": {
+        "additions": 161,
+        "deletions": 21
+      },
+      "bullets": [
+        {
+          "text": "work is in progress on run statistics that record peak equipment weight, reach, damage dealt, and enemy attachments removed.",
+          "evidenceIds": [
+            "e14"
+          ]
+        },
+        {
+          "text": "added an in-progress stability heatmap to help players see how supported their inventory layouts are while arranging items.",
+          "evidenceIds": [
+            "e14"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i added a little more visibility into what happens during a run and why a layout is holding together. apparently even inventory management deserves a weather map.",
+        "evidenceIds": [
+          "e14"
+        ]
+      }
+    }
+  ]
+}
