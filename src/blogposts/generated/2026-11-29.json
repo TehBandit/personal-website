@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 4,
+  "meta": {
+    "title": "Devlog: November 22, 2026 - November 29, 2026",
+    "description": "this week brought a shipped game prototype, new creative production work, and ongoing improvements to due or die and another private product.",
+    "slug": "building-in-public-2026-11-29",
+    "tag": "Development",
+    "date": "2026-11-29",
+    "periodStart": "2026-11-22T12:00:00-05:00",
+    "periodEnd": "2026-11-29T12:00:00-05:00",
+    "headerPhotos": []
+  },
+  "projects": [
+    {
+      "name": "Due or Die",
+      "url": "https://apps.apple.com/us/app/due-or-die-to-do-app-blocker/id6792173694",
+      "image": null,
+      "changes": {
+        "additions": 1171,
+        "deletions": 96
+      },
+      "bullets": [
+        {
+          "text": "improved onboarding so people can resume unfinished setup, preserve their choices, and continue when optional screen-time access is unavailable.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        {
+          "text": "made reminder choices clearer by preventing duplicate warning times and explaining when two reminders need different schedules.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        {
+          "text": "strengthened subscription plan messaging and validation so unavailable or incorrectly configured plans are not presented as purchasable.",
+          "evidenceIds": [
+            "e4"
+          ]
+        },
+        {
+          "text": "added sharing and store-specific rating actions to make it easier to recommend or review the app.",
+          "evidenceIds": [
+            "e5"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i spent a lot of this week making the less glamorous parts of due or die feel less fragile. onboarding, reminders, and subscriptions all deserve fewer surprises.",
+        "evidenceIds": [
+          "e4",
+          "e5"
+        ]
+      }
+    },
+    {
+      "name": "Private Project 4",
+      "url": null,
+      "image": "/build-in-public/2026-11-29/private-project-4-2.png",
+      "changes": {
+        "additions": 71000,
+        "deletions": 48
+      },
+      "bullets": [
+        {
+          "text": "released a playable inventory autobattler prototype built around arranging, combining, and upgrading items to create combat synergies.",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "text": "released a run structure with battles, rewards, route choices, shops, events, recovery, and saved local progress.",
+          "evidenceIds": [
+            "e7",
+            "e8"
+          ]
+        },
+        {
+          "text": "released a prototype interface for moving items, inspecting builds, following combat playback, and testing different strategies.",
+          "evidenceIds": [
+            "e8"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i got the first playable version of this one out the door. it is very much a prototype, but there is now enough game there to start finding out what is actually fun.",
+        "evidenceIds": [
+          "e7",
+          "e8"
+        ]
+      }
+    },
+    {
+      "name": "Private Project 8",
+      "url": null,
+      "image": null,
+      "changes": {
+        "additions": 770,
+        "deletions": 116
+      },
+      "bullets": [
+        {
+          "text": "continued exploratory work on search, product updates, interface styling, documentation, and test coverage.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "this is still taking shape, with a lot of the work focused on tightening the experience around search and the surrounding product flow.",
+        "evidenceIds": [
+          "e1",
+          "e2",
+          "e3"
+        ]
+      }
+    },
+    {
+      "name": "Private Project 9",
+      "url": null,
+      "image": "/build-in-public/2026-11-29/private-project-9-4.jpg",
+      "changes": {
+        "additions": 13772,
+        "deletions": 5986
+      },
+      "bullets": [
+        {
+          "text": "released a creative production workflow for assembling short-form videos from hooks, product demonstrations, captions, and audio.",
+          "evidenceIds": [
+            "e6"
+          ]
+        },
+        {
+          "text": "released several draft video concepts that demonstrate deadline pressure, blocked apps, missed-task penalties, and task-completion challenges.",
+          "evidenceIds": [
+            "e6"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i also put together a more repeatable way to turn product moments into short videos. there is plenty of experimentation here, which is sort of the point.",
+        "evidenceIds": [
+          "e6"
+        ]
+      }
+    }
+  ]
+}
