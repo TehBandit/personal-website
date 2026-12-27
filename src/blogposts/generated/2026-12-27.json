@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 4,
+  "meta": {
+    "title": "Devlog: December 20, 2026 - December 27, 2026",
+    "description": "shipped practical calculators, clearer research references, and stronger equipment and resource guidance while pausing automated article publishing for editorial review.",
+    "slug": "building-in-public-2026-12-27",
+    "tag": "Devlogs",
+    "date": "2026-12-27",
+    "periodStart": "2026-12-20T12:00:00-05:00",
+    "periodEnd": "2026-12-27T12:00:00-05:00",
+    "headerPhotos": []
+  },
+  "projects": [
+    {
+      "name": "Pressure Wash World",
+      "url": "https://pressurewashworld.vercel.app/",
+      "image": null,
+      "changes": {
+        "additions": 1154,
+        "deletions": 298
+      },
+      "bullets": [
+        {
+          "text": "shipped calculators for comparing rental and ownership costs, estimating nozzle sizing, and scaling cleaner dilution ratios.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        {
+          "text": "made article references easier to scan and verify with numbered citations, a dedicated references section, and relevant calculator links in applicable guides.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        {
+          "text": "expanded equipment resources with clearer machine specifications, model-identification support, and more structured parts guidance.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        {
+          "text": "reworked site navigation and resource messaging to better separate homeowner and provider needs, including clearer coming-soon language for verification.",
+          "evidenceIds": [
+            "e2"
+          ]
+        },
+        {
+          "text": "paused scheduled article generation for editorial review and made validation the default for manual checks.",
+          "evidenceIds": [
+            "e1"
+          ]
+        }
+      ],
+      "summary": {
+        "text": "i spent this week making the site more useful before asking people to make a decision or buy a part. the new tools handle some of the math, while the content and equipment pages should make the next step a little less mysterious.",
+        "evidenceIds": [
+          "e1",
+          "e2"
+        ]
+      }
+    }
+  ]
+}
